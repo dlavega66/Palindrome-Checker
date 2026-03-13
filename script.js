@@ -1,6 +1,9 @@
 const textInput = document.getElementById("textInput");
 const checkBtn = document.getElementById("checkBtn");
 const result = document.getElementById("result");
+const resultCard = document.getElementById("resultCard");
+const resultIcon = document.getElementById("resultIcon");
+const loadingBox = document.getElementById("loadingBox");
 
 function limpiarTexto(texto) {
   return texto
@@ -16,29 +19,59 @@ function esPalindromo(texto) {
   return textoLimpio !== "" && textoLimpio === textoInvertido;
 }
 
-function comprobarPalindromo() {
-  const textoUsuario = textInput.value.trim();
+function resetAnimacion() {
+  result.classList.remove("pop", "shake");
+  void result.offsetWidth;
+}
 
+function mostrarCarga() {
+  loadingBox.classList.remove("hidden");
+  resultCard.classList.add("hidden");
+}
+
+function ocultarCarga() {
+  loadingBox.classList.add("hidden");
+}
+
+function mostrarResultado(textoUsuario) {
   result.classList.remove("success", "error");
+  resetAnimacion();
 
   if (textoUsuario === "") {
-    result.textContent = "Por favor, escribe una palabra o frase.";
-    result.classList.add("error");
+    result.textContent = "Por favor, escribe una palabra o frase para analizar.";
+    result.classList.add("error", "shake");
+    resultIcon.textContent = "!";
+    resultCard.classList.remove("hidden");
     return;
   }
 
   if (esPalindromo(textoUsuario)) {
     result.textContent = `"${textoUsuario}" sí es un palíndromo.`;
-    result.classList.add("success");
+    result.classList.add("success", "pop");
+    resultIcon.textContent = "✓";
   } else {
     result.textContent = `"${textoUsuario}" no es un palíndromo.`;
-    result.classList.add("error");
+    result.classList.add("error", "pop");
+    resultIcon.textContent = "✕";
   }
+
+  resultCard.classList.remove("hidden");
+}
+
+function comprobarPalindromo() {
+  const textoUsuario = textInput.value.trim();
+
+  mostrarCarga();
+
+  setTimeout(() => {
+    ocultarCarga();
+    mostrarResultado(textoUsuario);
+  }, 1200);
 }
 
 checkBtn.addEventListener("click", comprobarPalindromo);
 
-textInput.addEventListener("keypress", function (event) {
+textInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     comprobarPalindromo();
   }
