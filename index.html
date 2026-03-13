@@ -19,12 +19,13 @@
       </div>
     </header>
 
+    <!-- Sección donde el usuario introduce el texto -->
     <section class="checker-card">
       <h2>Comprueba tu texto</h2>
       <p class="card-text">
         Escribe una palabra o frase y descubre si es un palíndromo.
       </p>
-
+    <!-- Campo de entrada -->
       <label for="textInput" class="input-label">Introduce tu texto</label>
 
       <div class="input-center">
@@ -39,6 +40,7 @@
       </div>
     </section>
 
+    <!-- Sección que aparece mientras se analiza el texto -->
     <section class="loading-box hidden" id="loadingBox">
       <div class="loader"></div>
       <p>Analizando texto...</p>
@@ -50,6 +52,7 @@
         <span class="result-icon" id="resultIcon">⌕</span>
       </div>
 
+      <!-- Texto donde se muestra si es palíndromo o no -->
       <div id="result" class="result-message"></div>
 
       <p class="info-text">
@@ -59,6 +62,7 @@
 
   </main>
 
+<!-- Archivo JavaScript con la lógica del programa -->
   <script src="script.js"></script>
 </body>
 </html>

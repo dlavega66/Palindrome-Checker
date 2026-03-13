@@ -5,6 +5,7 @@ const resultCard = document.getElementById("resultCard");
 const resultIcon = document.getElementById("resultIcon");
 const loadingBox = document.getElementById("loadingBox");
 
+// Limpia el texto antes de compararlo
 function limpiarTexto(texto) {
   return texto
     .toLowerCase()
@@ -13,6 +14,7 @@ function limpiarTexto(texto) {
     .replace(/[^a-z0-9]/g, "");
 }
 
+// Compara el texto limpio con su versión invertida
 function esPalindromo(texto) {
   const textoLimpio = limpiarTexto(texto);
   const textoInvertido = textoLimpio.split("").reverse().join("");
@@ -57,7 +59,7 @@ function mostrarResultado(textoUsuario) {
 
   resultCard.classList.remove("hidden");
 }
-
+// Pequeña espera para mostrar el efecto de carg
 function comprobarPalindromo() {
   const textoUsuario = textInput.value.trim();
 
@@ -71,6 +73,7 @@ function comprobarPalindromo() {
 
 checkBtn.addEventListener("click", comprobarPalindromo);
 
+// También permite comprobar con Enter
 textInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     comprobarPalindromo();
